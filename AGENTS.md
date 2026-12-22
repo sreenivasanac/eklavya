@@ -63,9 +63,9 @@ export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
   ("Read the site and follow its links", "Read the site on a phone"). Run them from the app: Verify → eklavya
   → User journeys → Run tests. They use the environment `eklavya-site`, which was made by hand (Custom script:
   the startup script is the `python3 -m http.server` line above), not by CodeRabbit's setup agent.
-- `coderabbit verify` from the command line does not work on this account yet: every run is admitted and then
-  fails at "scenario generation" with "workflow failed" (seven tries, also on sandhyavandanam). Try it again
-  now and then; until it works, journey runs are the way.
+- `coderabbit verify` from the command line needs the repository's environment prepared first; without it, runs
+  fail at "scenario generation". It has not been retried here since `eklavya-site` was prepared, so use journey
+  runs until it has.
 - Do not type into the setup agent's "Steer" box while Verify's automatic setup is running. That starts a
   second session, Verify then reports "A newer setup session owns this environment", and "Retry setup" does
   nothing. The way out was a second environment with a custom script, selected under Verify → Settings.
